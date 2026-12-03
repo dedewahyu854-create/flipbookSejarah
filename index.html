@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Petualangan Lucy: Menjelajahi Zaman Praaksara — Flipbook Komik Sejarah</title>
+  <meta name="description" content="Flipbook komik edukasi interaktif tentang kehidupan di Zaman Praaksara: Prolog, Paleolitikum, Mesolitikum, Neolitikum, dan Megalitikum." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Ambient background glow -->
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Top Header / Toolbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand-btn" id="btnHome" title="Kembali ke Sampul (Home)">
+          <span class="brand-bracelet" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>Zaman Praaksara</strong>
+            <small>Komik Flipbook Interaktif</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- Chapter Quick Jump Pills -->
+      <nav class="chapter-pills" id="chapterPills" aria-label="Navigasi Chapter">
+        <button class="ch-pill" data-chapter="1" title="Chapter 1: Prolog & Pengantar (Hal. 1–4)">
+          <span class="ch-num">Ch 1</span><span class="ch-name">Prolog</span>
+        </button>
+        <button class="ch-pill" data-chapter="2" title="Chapter 2: Paleolitikum (Hal. 5–8)">
+          <span class="ch-num">Ch 2</span><span class="ch-name">Paleolitikum</span>
+        </button>
+        <button class="ch-pill" data-chapter="3" title="Chapter 3: Mesolitikum (Hal. 9–12)">
+          <span class="ch-num">Ch 3</span><span class="ch-name">Mesolitikum</span>
+        </button>
+        <button class="ch-pill" data-chapter="4" title="Chapter 4: Neolitikum (Hal. 13–17)">
+          <span class="ch-num">Ch 4</span><span class="ch-name">Neolitikum</span>
+        </button>
+        <button class="ch-pill" data-chapter="5" title="Chapter 5: Megalitikum (Hal. 18–22)">
+          <span class="ch-num">Ch 5</span><span class="ch-name">Megalitikum</span>
+        </button>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnViewMode" title="Ganti Mode 1 Halaman / 2 Halaman (M)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span class="btn-label" id="viewModeLabel">2 Hal</span>
+        </button>
+
+        <div class="zoom-group" role="group" aria-label="Kontrol Zoom">
+          <button class="icon-btn compact" id="btnZoomOut" title="Perkecil (-)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+          <button class="zoom-readout" id="btnZoomReset" title="Reset Zoom (Z)">100%</button>
+          <button class="icon-btn compact" id="btnZoomIn" title="Perbesar (+)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </button>
+        </div>
+
+        <button class="icon-btn" id="btnThumbs" title="Daftar Halaman & Thumbnail (T)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span class="btn-label">Halaman</span>
+        </button>
+
+        <button class="icon-btn accent" id="btnStudy" title="Ringkasan Materi & Kuis Sejarah (G)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span class="btn-label">Materi &amp; Kuis</span>
+        </button>
+
+        <button class="icon-btn compact" id="btnSound" title="Suara Balik Halaman">
+          <svg id="soundIconOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="soundIconOff" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn compact" id="btnFullscreen" title="Layar Penuh (F)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+            <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Flipbook Stage -->
+    <main class="stage" id="stage">
+      <!-- Floating Side Navigation Arrows -->
+      <button class="nav-arrow prev" id="btnPrevSide" aria-label="Halaman Sebelumnya" title="Halaman Sebelumnya (←)">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="zoom-viewport" id="zoomViewport">
+        <div class="book-wrapper" id="bookWrapper">
+          <!-- 3D Book Container -->
+          <div class="book" id="book" aria-label="Buku Komik Flipbook Zaman Praaksara">
+            <!-- Leaves injected dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+
+      <button class="nav-arrow next" id="btnNextSide" aria-label="Halaman Berikutnya" title="Halaman Berikutnya (→)">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+
+      <!-- Hint Pill on Cover / Zoom -->
+      <div class="stage-hint" id="stageHint">
+        Klik halaman, seret tepi, atau tekan <strong>← / →</strong> untuk membalik • Tekan <strong>Z</strong> / tombol <strong>+</strong> untuk zoom
+      </div>
+    </main>
+
+    <!-- Bottom Controls & Progress Bar -->
+    <footer class="bottombar">
+      <div class="bottom-nav">
+        <button class="ctrl-btn" id="btnFirst" title="Sampul Depan (Home)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnPrev" title="Sebelumnya (←)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <div class="scrubber-wrap">
+        <div class="status-line">
+          <span class="chapter-badge" id="currentChapterBadge">Sampul Depan</span>
+          <span class="page-counter" id="pageCounter">Sampul · 22 Halaman</span>
+        </div>
+        <input type="range" class="page-slider" id="pageSlider" min="0" max="12" value="0" aria-label="Penggeser Halaman" />
+      </div>
+
+      <div class="bottom-nav">
+        <button class="ctrl-btn" id="btnNext" title="Berikutnya (→)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnLast" title="Sampul Belakang (End)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Thumbnail Drawer -->
+  <aside class="drawer-backdrop" id="thumbsBackdrop" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-label="Daftar Halaman Komik">
+      <div class="drawer-header">
+        <div>
+          <h2>Daftar Halaman &amp; Chapter</h2>
+          <p>Pilih halaman mana saja untuk langsung melompat ke bagian cerita</p>
+        </div>
+        <button class="close-btn" id="btnCloseThumbs" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="drawer-body" id="thumbsGrid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- Study Guide & Quiz Modal -->
+  <aside class="modal-backdrop" id="studyBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-label="Ringkasan Materi dan Kuis Zaman Praaksara">
+      <div class="modal-header">
+        <div>
+          <h2>Ringkasan Materi &amp; Kuis Sejarah</h2>
+          <p>Berdasarkan petualangan Lucy di Zaman Praaksara (Chapter 1–5)</p>
+        </div>
+        <button class="close-btn" id="btnCloseStudy" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="summary">Ringkasan Bab</button>
+        <button class="tab-btn" data-tab="glossary">Glosarium Istilah</button>
+        <button class="tab-btn" data-tab="quiz">Kuis Interaktif (5 Soal)</button>
+      </div>
+      <div class="modal-body" id="studyBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
